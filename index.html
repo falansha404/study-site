@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1628">
+<title>PC306 Organic Chemistry III - Question Bank</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'; manifest-src 'none'; worker-src 'none'">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>PC306 Organic Chemistry III</h1>
+    <p>Revision booklet &middot; 105 questions grouped by lecture</p>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="bar">
+    <button id="bGlobal" type="button">Global exam</button>
+    <button id="bShuffle" type="button">Shuffle section</button>
+    <button id="bRestart" type="button">Restart section</button>
+    <button id="bRestartAll" type="button">Restart all</button>
+    <button id="bFull" type="button">Fullscreen</button>
+  </div>
+
+  <div class="score">
+    <div class="g"><b id="sOk">0</b><span>Correct</span></div>
+    <div class="r"><b id="sBad">0</b><span>Wrong</span></div>
+    <div><b id="sLeft">0</b><span>Left</span></div>
+    <div><b id="sPct">0%</b><span>Score</span></div>
+  </div>
+
+  <div class="map" id="map"></div>
+  <div id="card" class="card"></div>
+  <p class="hint">Keys: 1&ndash;4 answer &middot; &larr; &rarr; move</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
