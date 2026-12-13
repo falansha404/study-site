@@ -138,4 +138,16 @@ html[data-theme="dark"] {
   }
 
   
+
+  .backlink{font:inherit;font-size:.8rem;font-weight:700;background:none;border:none;color:var(--blue);
+    cursor:pointer;padding:2px 0 10px}
+  .home{display:grid;gap:10px}
+  .subcard{text-align:left;font:inherit;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:14px 16px;box-shadow:0 2px 8px rgba(15,40,80,.05);width:100%}
+  .subcard.live{cursor:pointer;border-color:var(--blue);box-shadow:var(--shadow)}
+  .subcard.live:hover{transform:translateY(-1px)}
+  .subcard.waiting{opacity:.72}
+  .subcard-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+  .subcard-title{font-size:1.02rem;font-weight:700;margin-bottom:4px}
+  .subcard-meta{font-size:.82rem;color:var(--ink-soft)}
   .pill.mine{background:#fdf3dd;color:#a16207;font-weight:700}
