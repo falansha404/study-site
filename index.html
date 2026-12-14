@@ -17,8 +17,33 @@
       <h1>Your subjects</h1>
       <p>Exam order &middot; practice banks</p>
     </header>
+    <button class="planbtn" id="bPlan" type="button">
+      <b>Study plan</b>
+      <span>Six papers, 24 Dec to 17 Jan &middot; worked back from the dates</span>
+    </button>
     <div class="home" id="homeCards"></div>
     <p class="hint">Answers save in this browser.</p>
+  </div>
+
+  <div id="planView" hidden>
+    <button class="backlink" id="pBack" type="button">&larr; All subjects</button>
+    <header>
+      <h1>Study plan</h1>
+      <p>Six papers &middot; 24 Dec to 17 Jan</p>
+    </header>
+
+    <div class="planctl">
+      <div class="planctl-row">
+        <span class="planctl-label">Hours a day</span>
+        <button class="step" id="hMinus" type="button" aria-label="Half an hour less">&minus;</button>
+        <b id="hVal">3 h</b>
+        <button class="step" id="hPlus" type="button" aria-label="Half an hour more">+</button>
+      </div>
+      <p class="planctl-note">A starting point, not your schedule. Change it and the time on every study day below moves with it. The number on a set chip is how many questions that set holds.</p>
+    </div>
+
+    <div id="planBody"></div>
+    <p class="hint">Only PC306 has a question bank so far. The other five fill in when their files arrive.</p>
   </div>
 
   <div id="subjectView" hidden>

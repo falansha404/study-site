@@ -26,3 +26,12 @@ The home screen lists the six subjects in exam order, with the exam date on each
 Plain HTML, CSS and JavaScript with no build step and no dependencies.
 
 Files: `index.html`, `style.css`, `app.js`.
+
+## Study plan
+
+`#/plan` (the "Study plan" button on the home screen) is a day-by-day plan worked back from the six exam dates.
+
+- PC306 is built from what the bank actually has: Dec 15-16 the first four sets (IR, 1H-NMR, 13C NMR, pyridine), Dec 17-20 the other six, Dec 21 the global exam, Dec 22 the misses by lecture, Dec 23 buffer, Dec 24 the paper. Every block links to the set it names.
+- The other five subjects show their exam date and a marked placeholder block until their lecture files arrive.
+- Hours a day is a starting point the user can change (saved in localStorage, `plan.hours.v1`); it is not presented as his schedule.
+- Each block shows how many of its questions are answered, from the same saved progress as the bank.

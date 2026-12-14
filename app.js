@@ -11,6 +11,73 @@ const SUBJECTS = [
   { code: 'UR304', name: 'Entrepreneurship', date: '17 Jan', live: false }
 ];
 
+const BANK_SECS = DATA.map((s, i) => i);
+const BANK_TOTAL = DATA.reduce((n, s) => n + s.questions.length, 0);
+
+const PLAN = [
+  {
+    code: 'PC306', name: 'Organic Chemistry III', date: 'Thu 24 Dec',
+    meta: 'Paper 9-11, oral 11-12 \u00b7 every block below is a set in your bank',
+    days: [
+      { d: 'Tue 15 Dec', t: 'Recall lectures 1-4, then answer their sets', secs: [0, 1, 2, 3],
+        w: 'Read your notes on these four first, then answer all 24 questions without looking back. Each one explains its own answer.' },
+      { d: 'Wed 16 Dec', t: 'Second pass on the same four sets', secs: [0, 1, 2, 3],
+        w: 'Restart each set and go again. Anything you miss twice, write the reason out by hand.' },
+      { d: 'Thu 17 Dec', t: 'Lectures 5-6: picolines, N-oxide, mass spectrometry', secs: [4, 5],
+        w: 'Notes first, then both sets.' },
+      { d: 'Fri 18 Dec', t: 'Lecture 7: five-membered heterocycles', secs: [6],
+        w: 'The biggest set before the quinoline one. Take it in two sittings if it runs long.' },
+      { d: 'Sat 19 Dec', t: 'Lecture 8: quinoline, isoquinoline, diazines', secs: [7],
+        w: 'Thirty questions, most of them named syntheses. Fix which synthesis gives which product before you start.' },
+      { d: 'Sun 20 Dec', t: 'The across-lectures set, then the misses', secs: [8, 9],
+        w: 'The summary set pulls the basicity and reactivity orders from every lecture. Finish with anything still wrong from the week.' },
+      { d: 'Mon 21 Dec', t: 'Global exam, first run', global: true,
+        w: 'All 105 in one shuffled pass. Sit it in one go, then read the score before you look at anything else.' },
+      { d: 'Tue 22 Dec', t: 'Retry the misses by lecture', bank: true,
+        w: 'Open the sets where the global exam went worst and restart them. The score line says which; this plan does not guess.' },
+      { d: 'Wed 23 Dec', t: 'Buffer and light review',
+        w: 'No new questions. Re-read the summary tables and the two sets you scored worst on, once, then stop.' },
+      { d: 'Thu 24 Dec', t: 'PC306 paper, 9-11, oral 11-12', exam: true,
+        w: 'Nothing new today.' }
+    ]
+  },
+  {
+    code: 'MD305', name: 'Physiology', date: 'Tue 29 Dec', meta: 'Paper 1-3',
+    days: [
+      { d: 'Fri 25 - Mon 28 Dec', t: 'Waiting for your lecture files', ph: true,
+        w: 'Four days sit between the PC306 paper and this one. They fill in here once the files arrive; nothing is planned from guesswork.' }
+    ]
+  },
+  {
+    code: 'PG303', name: 'Pharmacognosy II', date: 'Mon 4 Jan', meta: 'Paper 9-11, oral 11-12',
+    days: [
+      { d: 'Tue 30 Dec - Sat 3 Jan', t: 'Waiting for your lecture files', ph: true,
+        w: 'Five days between the physiology paper and this one. The block fills in when the files arrive.' }
+    ]
+  },
+  {
+    code: 'PT303', name: 'Pharmaceutics I', date: 'Sun 10 Jan', meta: 'Paper 9-11, oral 11-12',
+    days: [
+      { d: 'Mon 5 - Sat 9 Jan', t: 'Waiting for your lecture files', ph: true,
+        w: 'Five days between the pharmacognosy paper and this one. The block fills in when the files arrive.' }
+    ]
+  },
+  {
+    code: 'PC305', name: 'Analytical Chemistry III', date: 'Thu 14 Jan', meta: 'Paper time not given yet',
+    days: [
+      { d: 'Sun 11 - Wed 13 Jan', t: 'Waiting for your lecture files', ph: true,
+        w: 'Three days between the pharmaceutics paper and this one. The block fills in when the files arrive.' }
+    ]
+  },
+  {
+    code: 'UR304', name: 'Entrepreneurship', date: 'Sun 17 Jan', meta: 'Paper time not given yet',
+    days: [
+      { d: 'Thu 15 - Sat 16 Jan', t: 'Waiting for your lecture files', ph: true,
+        w: 'Two days between the analytical paper and the last one. The block fills in when the files arrive.' }
+    ]
+  }
+];
+
 const KEY = 'pc306.study.v2';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
@@ -322,11 +389,27 @@ function renderHome() {
 }
 
 function route() {
-  const wantSubject = /^#\/pc306/i.test(location.hash);
-  document.getElementById('homeView').hidden = wantSubject;
+  const wantGlobal = /^#\/pc306\/global/i.test(location.hash);
+  const m = /^#\/pc306(?:\/(\d+))?/i.exec(location.hash);
+  const wantSubject = !!m;
+  const wantPlan = /^#\/plan/i.test(location.hash);
+  document.getElementById('homeView').hidden = wantSubject || wantPlan;
   document.getElementById('subjectView').hidden = !wantSubject;
+  document.getElementById('planView').hidden = !wantPlan;
   if (wantSubject) {
-    renderAll();
+    if (wantGlobal) {
+      startGlobal();
+    } else {
+      if (m[1] !== undefined) {
+        const n = +m[1];
+        if (n >= 0 && n < DATA.length) { clearAdvance(); cur = n; idx = 0; }
+      }
+      renderAll();
+    }
+    window.scrollTo(0, 0);
+  } else if (wantPlan) {
+    renderPlan();
+    window.scrollTo(0, 0);
   } else {
     renderHome();
   }
@@ -334,6 +417,114 @@ function route() {
 
 window.addEventListener('hashchange', route);
 document.getElementById('bBack').onclick = () => { location.hash = ''; };
+
+/* ---------- study plan ---------- */
+
+const PLAN_HOURS_KEY = 'plan.hours.v1';
+let planHours = 3;
+try {
+  const h = parseFloat(localStorage.getItem(PLAN_HOURS_KEY));
+  if (h >= 1 && h <= 6) planHours = h;
+} catch (e) {}
+
+function answeredIn(secs) {
+  let done = 0, total = 0;
+  secs.forEach(i => {
+    const s = DATA[i];
+    if (!s) return;
+    s.questions.forEach(q => { total++; if (saved[q.id] !== undefined) done++; });
+  });
+  return { done, total };
+}
+
+function updateHours() {
+  const v = $('hVal');
+  if (v) v.textContent = planHours + ' h';
+  const chips = document.querySelectorAll('.day-hrs');
+  for (let i = 0; i < chips.length; i++) chips[i].textContent = planHours + ' h';
+}
+
+function setHours(n) {
+  planHours = Math.min(6, Math.max(1, Math.round(n * 2) / 2));
+  try { localStorage.setItem(PLAN_HOURS_KEY, String(planHours)); } catch (e) {}
+  updateHours();
+}
+
+function secLink(i) {
+  const s = DATA[i];
+  if (!s) return null;
+  const a = document.createElement('a');
+  a.className = 'seclink';
+  a.href = '#/pc306/' + i;
+  a.appendChild(document.createTextNode(s.name));
+  a.appendChild(el('span', 'seclink-n', String(s.questions.length)));
+  return a;
+}
+
+function dayCard(day) {
+  const card = el('div', 'day' + (day.exam ? ' exam' : '') + (day.ph ? ' ph' : ''));
+  const top = el('div', 'day-top');
+  top.appendChild(el('span', 'day-date', day.d));
+  if (day.exam) top.appendChild(el('span', 'pill pos', 'exam'));
+  else if (day.ph) top.appendChild(el('span', 'pill pos', 'placeholder'));
+  else top.appendChild(el('span', 'day-hrs', planHours + ' h'));
+  card.appendChild(top);
+  card.appendChild(el('div', 'day-title', day.t));
+  if (day.w) card.appendChild(el('p', 'day-what', day.w));
+
+  if (day.secs) {
+    const links = el('div', 'day-links');
+    day.secs.forEach(i => { const a = secLink(i); if (a) links.appendChild(a); });
+    card.appendChild(links);
+    const p = answeredIn(day.secs);
+    card.appendChild(el('div', 'day-prog', p.done + ' / ' + p.total + ' answered'));
+  } else if (day.global) {
+    const links = el('div', 'day-links');
+    const a = document.createElement('a');
+    a.className = 'seclink';
+    a.href = '#/pc306/global';
+    a.appendChild(document.createTextNode('Open the global exam'));
+    a.appendChild(el('span', 'seclink-n', String(BANK_TOTAL)));
+    links.appendChild(a);
+    card.appendChild(links);
+    const p = answeredIn(BANK_SECS);
+    card.appendChild(el('div', 'day-prog', p.done + ' / ' + p.total + ' answered so far'));
+  } else if (day.bank) {
+    const links = el('div', 'day-links');
+    const a = document.createElement('a');
+    a.className = 'seclink';
+    a.href = '#/pc306';
+    a.appendChild(document.createTextNode('Open the question bank'));
+    links.appendChild(a);
+    card.appendChild(links);
+  }
+  return card;
+}
+
+function renderPlan() {
+  const host = $('planBody');
+  host.textContent = '';
+  PLAN.forEach(sub => {
+    const box = el('div', 'plan-sub');
+    const top = el('div', 'plan-sub-top');
+    top.appendChild(el('span', 'pill num', sub.code));
+    top.appendChild(el('span', 'pill pos', sub.date));
+    box.appendChild(top);
+    box.appendChild(el('div', 'plan-sub-title', sub.name));
+    if (sub.meta) box.appendChild(el('div', 'plan-sub-meta', sub.meta));
+    host.appendChild(box);
+
+    const days = el('div', 'days');
+    sub.days.forEach(day => days.appendChild(dayCard(day)));
+    host.appendChild(days);
+  });
+  updateHours();
+}
+
+$('bPlan').onclick = () => { location.hash = '#/plan'; };
+$('pBack').onclick = () => { location.hash = ''; };
+$('hMinus').onclick = () => setHours(planHours - 0.5);
+$('hPlus').onclick = () => setHours(planHours + 0.5);
 
 renderAll();
 route();
