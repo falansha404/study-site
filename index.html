@@ -43,7 +43,7 @@
     </div>
 
     <div id="planBody"></div>
-    <p class="hint">Only PC306 has a question bank so far. The other five fill in when their files arrive.</p>
+    <p class="hint">PC306 and PC305 have question banks. The other four fill in when their files arrive.</p>
   </div>
 
   <div id="subjectView" hidden>
@@ -51,17 +51,27 @@
     <header>
       <h1 id="subTitle">PC306 Organic Chemistry III</h1>
       <p id="subSub">Revision booklet &middot; 105 questions grouped by lecture</p>
+      <div class="badge" id="totalBadge">Total: 105 Qs</div>
     </header>
-
-    <div class="tabs" id="tabs"></div>
 
     <div class="bar">
       <button id="bGlobal" type="button">Global exam</button>
       <button id="bShuffle" type="button">Shuffle section</button>
+      <button id="bMistakes" type="button">Mistakes exam</button>
       <button id="bRestart" type="button">Restart section</button>
       <button id="bRestartAll" type="button">Restart all</button>
       <button id="bFull" type="button">Fullscreen</button>
+      <button id="bTheme" type="button"><span id="themeIcon">&#127769;</span> <span id="themeLabel">Dark mode</span></button>
     </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="modes" id="modes">
+      <button id="bMcq" type="button" class="on">Quiz (MCQs &amp; T/F)</button>
+      <button id="bFlash" type="button">Flashcards</button>
+    </div>
+
+    <div class="notice" id="notice" hidden></div>
 
     <div class="score">
       <div class="g"><b id="sOk">0</b><span>Correct</span></div>
@@ -72,7 +82,17 @@
 
     <div class="map" id="map"></div>
     <div id="card" class="card"></div>
-    <p class="hint">Keys: 1&ndash;4 answer &middot; &larr; &rarr; move</p>
+
+    <div id="flashWrap" class="card flash" hidden>
+      <div id="flashBox"></div>
+      <div class="flashnav">
+        <button id="prevFlash" type="button">&larr; Prev</button>
+        <span id="flashCount">1 / 1</span>
+        <button id="nextFlash" type="button">Next &rarr;</button>
+      </div>
+    </div>
+
+    <p class="hint" id="hint">Keys: 1&ndash;4 answer &middot; &larr; &rarr; move</p>
   </div>
 
 </div>

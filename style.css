@@ -28,9 +28,9 @@ html[data-theme="dark"] {
 
   .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
   .bar button{
-    font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;
+    font:inherit;font-size:.74rem;font-weight:700;cursor:pointer;
     background:var(--card);color:var(--ink-soft);border:1px solid var(--line);
-    border-radius:10px;padding:8px 14px;transition:.15s;
+    border-radius:10px;padding:7px 11px;transition:.15s;
   }
   .bar button:hover{border-color:var(--blue);color:var(--blue)}
   .bar button:active{transform:translateY(1px)}
@@ -195,3 +195,56 @@ html[data-theme="dark"] {
   .seclink:hover{border-color:var(--blue);color:var(--blue)}
   .seclink-n{font-size:.68rem;color:var(--ink-mute);font-weight:800}
   .day-prog{font-size:.72rem;color:var(--ink-mute);margin-top:9px;font-weight:700}
+
+  /* ---------- subject controls added with the PC305 bank ---------- */
+  [hidden]{display:none !important}
+
+  header .badge{
+    display:inline-block;margin-top:10px;font-size:.74rem;font-weight:800;letter-spacing:.04em;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+    color:#fff;border-radius:999px;padding:5px 12px;
+  }
+
+  .modes{display:flex;gap:8px;margin-bottom:12px}
+  .modes button{
+    flex:1;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;
+    background:var(--card);color:var(--ink-soft);border:1px solid var(--line);
+    border-radius:10px;padding:9px 8px;transition:.15s;
+  }
+  .modes button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  .notice{
+    background:#fdf3dd;border:1px solid #f0d9a8;color:#8a5a00;border-radius:12px;
+    padding:11px 13px;font-size:.84rem;font-weight:600;margin-bottom:12px;
+  }
+  html[data-theme="dark"] .notice{background:#33290f;border-color:#5a4718;color:#f2d18a}
+
+  .card.flash{padding:14px}
+  .flip{perspective:1200px;height:290px;cursor:pointer}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.flipped .flip-in{transform:rotateY(180deg)}
+  .flip-face{
+    position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    border-radius:14px;border:1px solid var(--line);background:var(--chip);
+    padding:16px;display:flex;flex-direction:column;overflow:auto;
+  }
+  .flip-face.back{transform:rotateY(180deg);background:var(--card);border-color:var(--blue)}
+  .flip-face .pill{align-self:flex-start;margin-bottom:12px}
+  .flash-q{font-size:1rem;font-weight:600;line-height:1.5}
+  .flash-a{font-size:.94rem;line-height:1.55;white-space:pre-wrap}
+  .flash-src{font-size:.75rem;color:var(--ink-mute);font-style:italic;margin-top:auto;padding-top:12px}
+  .flip-hint{font-size:.75rem;color:var(--ink-mute);margin-top:auto;padding-top:12px}
+  .flashnav{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .flashnav button{
+    flex:1;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;
+    border:none;border-radius:11px;padding:11px;background:var(--blue);color:#fff;transition:.15s;
+  }
+  .flashnav button:hover:not(:disabled){background:var(--blue-deep)}
+  .flashnav button:disabled{background:var(--line);color:var(--ink-mute);cursor:not-allowed}
+  #flashCount{font-size:.82rem;font-weight:800;color:var(--ink-soft);min-width:70px;text-align:center}
+  @media(max-width:420px){ .flip{height:320px} }
+
+  html[data-theme="dark"] .map button.cur{background:#1d3350;color:#9cc7f0;border-color:var(--blue-light)}
+  html[data-theme="dark"] .opt:hover:not(:disabled){background:#1d3350}
+  html[data-theme="dark"] .opt .ltr{background:#22303f;color:var(--ink-soft)}
+  html[data-theme="dark"] .pill.mine{background:#3a2f10;color:#f0c96a}
