@@ -68,8 +68,9 @@ const PLAN = [
   {
     code: 'PC305', name: 'Analytical Chemistry III', date: 'Thu 14 Jan', meta: 'Paper time not given yet',
     days: [
-      { d: 'Sun 11 - Wed 13 Jan', t: 'Waiting for your lecture files', ph: true,
-        w: 'Three days between the pharmaceutics paper and this one. The block fills in when the files arrive.' }
+      { d: 'Sun 11 - Wed 13 Jan', t: 'The bank is live: 559 questions and 140 flashcards', ph: true, bank: true,
+        w: 'Nine sections are up on the site now - redox fundamentals, equilibria and indicators, permanganometry, the iodine system and copper, iodine applications, potentiometry, conductometry, calculations and curves, and the lab experiments. Three days sit between the pharmaceutics paper and this one; how to split them is not decided yet.',
+        link: { href: '#/pc305', label: 'Open the PC305 bank', count: 699 } }
     ]
   },
   {
@@ -719,7 +720,7 @@ function dayCard(day) {
   const top = el('div', 'day-top');
   top.appendChild(el('span', 'day-date', day.d));
   if (day.exam) top.appendChild(el('span', 'pill pos', 'exam'));
-  else if (day.ph) top.appendChild(el('span', 'pill pos', 'placeholder'));
+  else if (day.ph) top.appendChild(el('span', 'pill pos', day.bank ? 'bank live' : 'placeholder'));
   else top.appendChild(el('span', 'day-hrs', planHours + ' h'));
   card.appendChild(top);
   card.appendChild(el('div', 'day-title', day.t));
@@ -742,6 +743,15 @@ function dayCard(day) {
     card.appendChild(links);
     const p = answeredIn(BANK_SECS);
     card.appendChild(el('div', 'day-prog', p.done + ' / ' + p.total + ' answered so far'));
+  } else if (day.link) {
+    const links = el('div', 'day-links');
+    const a = document.createElement('a');
+    a.className = 'seclink';
+    a.href = day.link.href;
+    a.appendChild(document.createTextNode(day.link.label));
+    if (day.link.count) a.appendChild(el('span', 'seclink-n', String(day.link.count)));
+    links.appendChild(a);
+    card.appendChild(links);
   } else if (day.bank) {
     const links = el('div', 'day-links');
     const a = document.createElement('a');
