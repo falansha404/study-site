@@ -23,19 +23,60 @@
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '');
   }
+  /* edit distance where a swapped pair of neighbouring letters counts as one
+     mistake, so "pyirdine" is one slip, not two */
   function lev(a, b) {
-    var m = a.length, n = b.length, i, j, prev = [], tmp;
+    var m = a.length, n = b.length, i, j, d = [];
     if (!m) return n;
     if (!n) return m;
-    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) { d[0][j] = j; }
     for (i = 1; i <= m; i++) {
-      tmp = [i];
       for (j = 1; j <= n; j++) {
-        tmp[j] = Math.min(prev[j] + 1, tmp[j - 1] + 1, prev[j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+        if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
+          d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
       }
-      prev = tmp;
     }
-    return prev[n];
+    return d[m][n];
+  }
+
+  /* ---------- how close an answer has to be ----------
+     Letters, spacing, capitals, hyphens and apostrophes never count. A real typo
+     (a letter missing, doubled, swapped or wrong) still counts as right, and the
+     slide's exact spelling is shown. Two guards keep a different compound out:
+     the first letter has to match (isoxazole is not oxazole), and the position
+     numbers have to match exactly (1,2- is not 1,3-). Short names stay strict. */
+  function digits(x) { return (String(x || '').match(/\d+/g) || []).join(','); }
+  function slackFor(n) { return n <= 4 ? 0 : n <= 12 ? 1 : n <= 20 ? 2 : 3; }
+  function candidates(it) {
+    var out = [it.n];
+    if (it.a) {
+      it.a.split(';').forEach(function (x) {
+        var t = x.replace(/^\s*PIN\s+/i, '').trim();
+        if (t) out.push(t);
+      });
+    }
+    return out;
+  }
+  function judge(typed, it) {
+    var t = norm(typed);
+    if (!t) return { ok: false };
+    var best = null;
+    candidates(it).forEach(function (c) {
+      var n = norm(c);
+      if (!n) return;
+      if (t === n) { if (!best || best.d !== 0) best = { d: 0, name: c }; return; }
+      if (t.charAt(0) !== n.charAt(0)) return;
+      if (digits(typed) !== digits(c)) return;
+      var d = lev(t, n), slack = slackFor(n.length);
+      if (d > slack || Math.abs(t.length - n.length) > slack) return;
+      if (!best || d < best.d) best = { d: d, name: c };
+    });
+    if (!best) return { ok: false };
+    return { ok: true, exact: best.d === 0, name: best.name };
   }
 
   /* ---------- theme, same storage key as the rest of the site ---------- */
@@ -140,6 +181,7 @@
   function reveal(typed, why) {
     if (revealed) return;
     revealed = true;
+    if (why.count) { saved[cur.id] = 1; store(); paintScore(); paintTabs(); }
     var v = $('verdict');
     v.className = 'verdict ' + why.cls;
     v.textContent = why.msg;
@@ -169,14 +211,11 @@
   function check() {
     if (revealed) return;
     var typed = $('ans').value;
-    var a = norm(typed), b = norm(cur.n), why;
-    if (!a) why = { cls: 'off', msg: 'Nothing typed \u2014 here is the name.' };
-    else if (a === b) why = { cls: 'good', msg: 'Same as the slide\u2019s name.' };
-    else {
-      var d = lev(a, b);
-      if (d <= 2) why = { cls: 'near', msg: 'Almost \u2014 one or two characters off.' };
-      else why = { cls: 'off', msg: 'That is not the slide\u2019s name.' };
-    }
+    var j = judge(typed, cur), why;
+    if (!norm(typed)) why = { cls: 'off', msg: 'Nothing typed \u2014 here is the name.' };
+    else if (!j.ok) why = { cls: 'off', msg: 'That is not the slide\u2019s name.' };
+    else if (j.exact) why = { cls: 'good', msg: 'Same as the slide\u2019s name.' };
+    else why = { cls: 'near', count: true, msg: 'Right \u2014 your spelling was off. The slide writes: ' + j.name };
     reveal(typed, why);
   }
 
