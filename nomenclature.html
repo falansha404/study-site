@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1628">
+<title>PC306 nomenclature trainer</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="nomenclature.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <a class="backlink" href="./#/pc306">&larr; PC306 Organic Chemistry III</a>
+
+  <header>
+    <h1>Nomenclature trainer</h1>
+    <p>Structures from your own lecture slides &middot; type the name, then check it</p>
+    <div class="badge" id="hBadge">68 structures</div>
+  </header>
+
+  <div class="bar">
+    <button id="bTheme" type="button"><span id="themeLabel">Dark mode</span></button>
+    <button id="bShuffle" type="button">Shuffle</button>
+    <button id="bMistakes" type="button">Mistakes</button>
+    <button id="bReset" type="button">Restart</button>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="score">
+    <div><b id="sDone">0</b><span>Done</span></div>
+    <div class="g"><b id="sOk">0</b><span>Right</span></div>
+    <div class="r"><b id="sBad">0</b><span>Missed</span></div>
+    <div><b id="sLeft">68</b><span>Left</span></div>
+  </div>
+
+  <div class="card" id="card">
+
+    <div id="qwrap">
+      <div class="meta">
+        <span class="pill num" id="qnum">1</span>
+        <span class="pill pos" id="qsec">&nbsp;</span>
+      </div>
+
+      <div class="struct"><img id="img" alt="chemical structure from the lecture slides"></div>
+
+      <label class="lbl" for="ans">Name this compound</label>
+      <input id="ans" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             placeholder="type the name as the lecture writes it">
+
+      <div class="row">
+        <button id="bCheck" type="button" class="primary">Check</button>
+        <button id="bShow" type="button">Show answer</button>
+      </div>
+
+      <div class="reveal" id="reveal" hidden>
+        <div class="verdict" id="verdict"></div>
+        <div class="you" id="you"></div>
+        <div class="correct" id="correct"></div>
+        <div class="alt" id="alt"></div>
+        <div class="src" id="src"></div>
+        <div class="mark">
+          <button id="bRight" type="button" class="ok">&#10003; I had it</button>
+          <button id="bWrong" type="button" class="bad">&#10007; I missed it</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="done" hidden>
+      <div class="donehead" id="doneText"></div>
+      <div class="row">
+        <button id="bAgain" type="button" class="primary">Run it again</button>
+        <button id="bOnlyMissed" type="button">Only the missed ones</button>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="hint" id="hint">Enter checks &middot; 1 = had it &middot; 2 = missed it &middot; answers save in this browser</p>
+</div>
+
+<script src="nomenclature-data.js"></script>
+<script src="nomenclature.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+/* PC306 nomenclature trainer - sits on top of style.css, same variables and theme. */
+
+.backlink{
+  font:inherit;font-size:.78rem;font-weight:700;color:var(--ink-soft);background:none;border:none;
+  padding:0 0 12px;cursor:pointer;text-decoration:none;display:inline-block;
+}
+.backlink:hover{color:var(--blue)}
+
+/* ---------- structure panel ---------- */
+.struct{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:8px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;
+  min-height:180px;height:min(34vh,225px);transition:height .2s ease,min-height .2s ease;
+}
+#card.answered .struct{height:118px;min-height:112px}
+.struct img{
+  max-width:100%;max-height:100%;object-fit:contain;
+  mix-blend-mode:multiply;                 /* white paper disappears into the card */
+}
+html[data-theme="dark"] .struct img{
+  filter:invert(1);
+  mix-blend-mode:screen;                   /* inverted: black lines show, white drops out */
+}
+
+/* ---------- answer box ---------- */
+.lbl{
+  display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-mute);margin-bottom:7px;
+}
+#ans{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--chip);
+  border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none;
+  -webkit-appearance:none;
+}
+#ans::placeholder{color:var(--ink-mute);font-size:.9rem}
+#ans:focus{border-color:var(--blue);background:var(--card)}
+html[data-theme="dark"] #ans:focus{border-color:var(--blue-light)}
+
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{
+  flex:1;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;
+  border:1px solid var(--line);border-radius:12px;padding:13px 10px;
+  background:var(--card);color:var(--ink-soft);transition:.15s;
+}
+.row button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.row button.primary:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.row button:not(.primary):hover{border-color:var(--blue);color:var(--blue)}
+
+/* ---------- reveal ---------- */
+.reveal{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.verdict{font-size:.82rem;font-weight:800;letter-spacing:.02em;margin-bottom:10px}
+.verdict.good{color:var(--ok)}
+.verdict.near{color:#b8860b}
+.verdict.off{color:var(--bad)}
+html[data-theme="dark"] .verdict.near{color:#e0b64a}
+
+.you{font-size:.82rem;color:var(--ink-mute);margin-bottom:8px;word-break:break-word}
+.you b{color:var(--ink-soft);font-weight:700}
+
+.correct{
+  font-size:1.12rem;font-weight:800;line-height:1.35;color:var(--ink);
+  background:var(--ok-bg);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;word-break:break-word;
+}
+html[data-theme="dark"] .correct{background:var(--ok-bg);border-color:#1d4530}
+.alt{font-size:.82rem;color:var(--ink-soft);margin-top:8px;word-break:break-word}
+.src{font-size:.76rem;color:var(--ink-mute);font-style:italic;margin-top:8px}
+
+.mark{display:flex;gap:8px;margin-top:14px}
+.mark button{
+  flex:1;font:inherit;font-size:.92rem;font-weight:800;cursor:pointer;border-radius:12px;
+  padding:14px 10px;border:1.5px solid transparent;transition:.15s;
+}
+.mark button.ok{background:var(--ok-bg);color:var(--ok);border-color:#bfe4ce}
+.mark button.bad{background:var(--bad-bg);color:var(--bad);border-color:#f3c8c8}
+html[data-theme="dark"] .mark button.ok{background:#12301f;border-color:#1d4530;color:#66d19e}
+html[data-theme="dark"] .mark button.bad{background:#341a1e;border-color:#5a2a2f;color:#f08a8a}
+.mark button:hover{transform:translateY(-1px)}
+
+/* ---------- trainer-only bits ---------- */
+.tabs button .n{opacity:.6;font-weight:700;margin-left:6px}
+.tabs button.done{opacity:.85}
+.card .meta .pill.pos{background:var(--chip);color:var(--ink-soft)}
+
+@media(max-width:420px){
+  .struct{height:min(34vh,210px);min-height:170px}
+  .correct{font-size:1.02rem}
+}
+
+/* ---------- link injected into the subject page and the plan ---------- */
+.nomen-cta{
+  display:block;text-decoration:none;margin:0 0 14px;
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);
+  border-radius:14px;padding:13px 15px;color:var(--ink);box-shadow:var(--shadow);
+}
+.nomen-cta:hover{border-color:var(--blue)}
+.nomen-cta b{display:block;font-size:.95rem;font-weight:800}
+.nomen-cta span{display:block;font-size:.76rem;color:var(--ink-mute);margin-top:3px}
+.nomen-cta .go{font-size:.78rem;font-weight:800;color:var(--blue);margin-top:8px}
+
+#planView .nomen-cta{
+  border-left-width:1px;border-right:4px solid var(--blue);margin:14px 0 4px;
+  text-align:right;
+}
+
+#done .donehead{font-size:1rem;font-weight:700;line-height:1.5;padding:4px 2px 14px}
+
+/* keep this page tight on a phone: the structure and the answer have to share one screen */
+header{padding:16px 14px;margin-bottom:12px}
+header h1{font-size:1.2rem}
+header p{font-size:.78rem;margin-top:3px}
+header .badge{margin-top:8px;padding:4px 11px;font-size:.7rem}
+.score div{padding:7px 5px}
+.score b{font-size:1rem}
+.card{padding:16px 14px}
+.tabs{padding-bottom:8px}
+#card.answered .lbl,#card.answered #ans{display:none}
+#card.answered .row{margin-top:0}
