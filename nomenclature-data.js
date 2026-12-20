@@ -27,6 +27,26 @@ window.NOMEN = {
    "k": "fused",
    "t": "Fused systems",
    "w": "Heterocyclic Nomenclature 2 · slides 6-8, 13"
+  },
+  {
+   "k": "small",
+   "t": "Small rings and unsaturated examples",
+   "w": "Heterocyclic Nomenclature 1 · slides 4-5"
+  },
+  {
+   "k": "benzofuse",
+   "t": "Benzo-fused names on the slides",
+   "w": "Heterocyclic Nomenclature 1 · slides 8-10"
+  },
+  {
+   "k": "fusionex",
+   "t": "Fusion names worked through",
+   "w": "Heterocyclic Nomenclature 1 · slide 14"
+  },
+  {
+   "k": "deck2ex",
+   "t": "More fused systems",
+   "w": "Heterocyclic Nomenclature 2 · slides 9-12"
   }
  ],
  "items": [
@@ -573,6 +593,486 @@ window.NOMEN = {
    "i": "nomen/n68-3-2-chlorophenyl-2-methylquinazolin-4-3h-one.png",
    "s": "Nomenclature 2 slide 13",
    "g": "fused"
+  },
+  {
+   "id": "c69",
+   "n": "Oxetane",
+   "a": "",
+   "i": "nomen/n69-oxetane.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c70",
+   "n": "Thietane",
+   "a": "",
+   "i": "nomen/n70-thietane.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c71",
+   "n": "Oxolane",
+   "a": "",
+   "i": "nomen/n71-oxolane.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c72",
+   "n": "Oxole",
+   "a": "",
+   "i": "nomen/n72-oxole.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c73",
+   "n": "Oxepine",
+   "a": "",
+   "i": "nomen/n73-oxepine.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c74",
+   "n": "1,3-Oxazetidine",
+   "a": "",
+   "i": "nomen/n74-1-3-oxazetidine.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c75",
+   "n": "Aziridine",
+   "a": "",
+   "i": "nomen/n75-aziridine.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c76",
+   "n": "Oxirene",
+   "a": "",
+   "i": "nomen/n76-oxirene.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c77",
+   "n": "1,2,6-Oxathiazinane",
+   "a": "",
+   "i": "nomen/n77-1-2-6-oxathiazinane.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c78",
+   "n": "1,4,2-Oxathiazine",
+   "a": "",
+   "i": "nomen/n78-1-4-2-oxathiazine.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c79",
+   "n": "Oxaziridine",
+   "a": "",
+   "i": "nomen/n79-oxaziridine.png",
+   "s": "Nomenclature 1 slide 4",
+   "g": "small"
+  },
+  {
+   "id": "c80",
+   "n": "2H-Oxete",
+   "a": "",
+   "i": "nomen/n80-2h-oxete.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c81",
+   "n": "2H-Thiete",
+   "a": "",
+   "i": "nomen/n81-2h-thiete.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c82",
+   "n": "2H-1,3-Oxazete",
+   "a": "",
+   "i": "nomen/n82-2h-1-3-oxazete.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c83",
+   "n": "1H-Azirine",
+   "a": "",
+   "i": "nomen/n83-1h-azirine.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c84",
+   "n": "2,3-Dihydrofuran",
+   "a": "",
+   "i": "nomen/n84-2-3-dihydrofuran.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c85",
+   "n": "2,5-Dihydrofuran",
+   "a": "",
+   "i": "nomen/n85-2-5-dihydrofuran.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c86",
+   "n": "2,3-Dihydrooxepine",
+   "a": "",
+   "i": "nomen/n86-2-3-dihydrooxepine.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c87",
+   "n": "2,3-Dihydro-1,3-thiazole",
+   "a": "",
+   "i": "nomen/n87-2-3-dihydro-1-3-thiazole.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c88",
+   "n": "2,3-Dihydro-1,4-oxathiocine",
+   "a": "",
+   "i": "nomen/n88-2-3-dihydro-1-4-oxathiocine.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c89",
+   "n": "2,5-Dihydro-1H-pyrrole",
+   "a": "",
+   "i": "nomen/n89-2-5-dihydro-1h-pyrrole.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c90",
+   "n": "3,4-Dihydro-2H-pyrrole",
+   "a": "",
+   "i": "nomen/n90-3-4-dihydro-2h-pyrrole.png",
+   "s": "Nomenclature 1 slide 5",
+   "g": "small"
+  },
+  {
+   "id": "c91",
+   "n": "Benzo[b]pyrrole",
+   "a": "",
+   "i": "nomen/n91-benzo-b-pyrrole.png",
+   "s": "Nomenclature 1 slide 8",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c92",
+   "n": "Benzo[b]pyridine",
+   "a": "",
+   "i": "nomen/n92-benzo-b-pyridine.png",
+   "s": "Nomenclature 1 slide 8",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c93",
+   "n": "Benzo[c]pyridine",
+   "a": "",
+   "i": "nomen/n93-benzo-c-pyridine.png",
+   "s": "Nomenclature 1 slide 8",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c94",
+   "n": "Benzo[c]pyridazine",
+   "a": "",
+   "i": "nomen/n94-benzo-c-pyridazine.png",
+   "s": "Nomenclature 1 slide 9",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c95",
+   "n": "Benzo[b]pyrazine",
+   "a": "",
+   "i": "nomen/n95-benzo-b-pyrazine.png",
+   "s": "Nomenclature 1 slide 9",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c96",
+   "n": "Benzo[b]furan",
+   "a": "",
+   "i": "nomen/n96-benzo-b-furan.png",
+   "s": "Nomenclature 1 slide 9",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c97",
+   "n": "Benzo[d]thiepine",
+   "a": "",
+   "i": "nomen/n97-benzo-d-thiepine.png",
+   "s": "Nomenclature 1 slide 9",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c98",
+   "n": "Benzo[f]quinoline",
+   "a": "",
+   "i": "nomen/n98-benzo-f-quinoline.png",
+   "s": "Nomenclature 1 slide 9",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c99",
+   "n": "Benzo[c]thiophene",
+   "a": "",
+   "i": "nomen/n99-benzo-c-thiophene.png",
+   "s": "Nomenclature 1 slide 9",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c100",
+   "n": "Benzo[b]quinoline",
+   "a": "",
+   "i": "nomen/n100-benzo-b-quinoline.png",
+   "s": "Nomenclature 1 slide 10",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c101",
+   "n": "Benzo[g]quinoline",
+   "a": "",
+   "i": "nomen/n101-benzo-g-quinoline.png",
+   "s": "Nomenclature 1 slide 10",
+   "g": "benzofuse"
+  },
+  {
+   "id": "c102",
+   "n": "Pyrido[2,3-c]pyridazine",
+   "a": "",
+   "i": "nomen/n102-pyrido-2-3-c-pyridazine.png",
+   "s": "Nomenclature 1 slide 14",
+   "g": "fusionex"
+  },
+  {
+   "id": "c103",
+   "n": "Pyrido[2,3-d]pyrimidine",
+   "a": "",
+   "i": "nomen/n103-pyrido-2-3-d-pyrimidine.png",
+   "s": "Nomenclature 1 slide 14",
+   "g": "fusionex"
+  },
+  {
+   "id": "c104",
+   "n": "Pyrimido[4,5-c]pyridazine",
+   "a": "",
+   "i": "nomen/n104-pyrimido-4-5-c-pyridazine.png",
+   "s": "Nomenclature 1 slide 14",
+   "g": "fusionex"
+  },
+  {
+   "id": "c105",
+   "n": "Pyrrolo[3,2-d][1,3]oxazine",
+   "a": "",
+   "i": "nomen/n105-pyrrolo-3-2-d-1-3-oxazine.png",
+   "s": "Nomenclature 1 slide 14",
+   "g": "fusionex"
+  },
+  {
+   "id": "c106",
+   "n": "2H-[1,3]Oxathiino[5,4-b]pyrrole",
+   "a": "",
+   "i": "nomen/n106-2h-1-3-oxathiino-5-4-b-pyrrole.png",
+   "s": "Nomenclature 1 slide 14",
+   "g": "fusionex"
+  },
+  {
+   "id": "c107",
+   "n": "6H-Furo[3,2-d][1,3]thiazine",
+   "a": "",
+   "i": "nomen/n107-6h-furo-3-2-d-1-3-thiazine.png",
+   "s": "Nomenclature 1 slide 14",
+   "g": "fusionex"
+  },
+  {
+   "id": "c108",
+   "n": "6-Methyl-1H-furo[2,3-d]imidazole",
+   "a": "",
+   "i": "nomen/n108-6-methyl-1h-furo-2-3-d-imidazole.png",
+   "s": "Nomenclature 2 slide 9",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c109",
+   "n": "7H-Purine",
+   "a": "",
+   "i": "nomen/n109-7h-purine.png",
+   "s": "Nomenclature 2 slide 9",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c110",
+   "n": "2H-[1,3]Oxathiino[5,6-b]pyrrole",
+   "a": "",
+   "i": "nomen/n110-2h-1-3-oxathiino-5-6-b-pyrrole.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c111",
+   "n": "1H-1,4-Thiazino[3,4-c][1,4]oxazine",
+   "a": "",
+   "i": "nomen/n111-1h-1-4-thiazino-3-4-c-1-4-oxazine.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c112",
+   "n": "3H-Imidazo[2,1-c][1,4]thiazine",
+   "a": "",
+   "i": "nomen/n112-3h-imidazo-2-1-c-1-4-thiazine.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c113",
+   "n": "Pyrazino[2,1-c][1,4]thiazine",
+   "a": "",
+   "i": "nomen/n113-pyrazino-2-1-c-1-4-thiazine.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c114",
+   "n": "[1,3]Oxazolo[2,3-c][1,4]thiazine",
+   "a": "",
+   "i": "nomen/n114-1-3-oxazolo-2-3-c-1-4-thiazine.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c115",
+   "n": "2H-[1,3]Oxazolo[4,5-d][1,3]thiazine",
+   "a": "",
+   "i": "nomen/n115-2h-1-3-oxazolo-4-5-d-1-3-thiazine.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c116",
+   "n": "1,4-Dihydroimidazo[4,5-c]pyrazole",
+   "a": "",
+   "i": "nomen/n116-1-4-dihydroimidazo-4-5-c-pyrazole.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c117",
+   "n": "1,8-Dihydropyrrolo[2,3-b]indole",
+   "a": "",
+   "i": "nomen/n117-1-8-dihydropyrrolo-2-3-b-indole.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c118",
+   "n": "1,4-Dihydropyrrolo[3,2-c]pyrazole",
+   "a": "",
+   "i": "nomen/n118-1-4-dihydropyrrolo-3-2-c-pyrazole.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c119",
+   "n": "Oxazolo[5,4-d]isoxazole",
+   "a": "",
+   "i": "nomen/n119-oxazolo-5-4-d-isoxazole.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c120",
+   "n": "4H-Imidazo[4,5-d][1,3]oxazole",
+   "a": "",
+   "i": "nomen/n120-4h-imidazo-4-5-d-1-3-oxazole.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c121",
+   "n": "7H-[1,3]Thiazolo[3,2-a]pyrazine",
+   "a": "",
+   "i": "nomen/n121-7h-1-3-thiazolo-3-2-a-pyrazine.png",
+   "s": "Nomenclature 2 slide 10",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c122",
+   "n": "3-Chloro-5-methyl-6-(1H-pyrrol-3-yl)-1,4-dihydropyrrolo[3,2-c]pyrazole",
+   "a": "",
+   "i": "nomen/n122-3-chloro-5-methyl-6-1h-pyrrol-3-yl-1-4-dihyd.png",
+   "s": "Nomenclature 2 slide 11",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c123",
+   "n": "3-Chloro-5-methyl-6-(1H-pyrrol-2-yl)-1,4-dihydropyrrolo[3,2-c]pyrazole",
+   "a": "",
+   "i": "nomen/n123-3-chloro-5-methyl-6-1h-pyrrol-2-yl-1-4-dihyd.png",
+   "s": "Nomenclature 2 slide 11",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c124",
+   "n": "2-(Pyrid-2-yl)-4H-imidazo[4,5-d][1,3]oxazole",
+   "a": "",
+   "i": "nomen/n124-2-pyrid-2-yl-4h-imidazo-4-5-d-1-3-oxazole.png",
+   "s": "Nomenclature 2 slide 11",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c125",
+   "n": "2-(1H-Pyrrol-1-yl)-4H-imidazo[4,5-d][1,3]oxazole",
+   "a": "",
+   "i": "nomen/n125-2-1h-pyrrol-1-yl-4h-imidazo-4-5-d-1-3-oxazol.png",
+   "s": "Nomenclature 2 slide 11",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c126",
+   "n": "7-Chloro-6-(pyridazin-4-yl)quinoline",
+   "a": "",
+   "i": "nomen/n126-7-chloro-6-pyridazin-4-yl-quinoline.png",
+   "s": "Nomenclature 2 slide 12",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c127",
+   "n": "2-(Piperidin-3-yl)-9-(pyrrolidin-2-yl)acridine",
+   "a": "",
+   "i": "nomen/n127-2-piperidin-3-yl-9-pyrrolidin-2-yl-acridine.png",
+   "s": "Nomenclature 2 slide 12",
+   "g": "deck2ex"
+  },
+  {
+   "id": "c128",
+   "n": "4-(Tetrahydrofur-3-yl)thieno[2,3-b]furan",
+   "a": "",
+   "i": "nomen/n128-4-tetrahydrofur-3-yl-thieno-2-3-b-furan.png",
+   "s": "Nomenclature 2 slide 12",
+   "g": "deck2ex"
   }
  ]
 };
