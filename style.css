@@ -196,6 +196,15 @@ html[data-theme="dark"] {
   .seclink-n{font-size:.68rem;color:var(--ink-mute);font-weight:800}
   .day-prog{font-size:.72rem;color:var(--ink-mute);margin-top:9px;font-weight:700}
 
+
+  /* ---------- Arabic study plan ---------- */
+  #planView{direction:rtl;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic','Geeza Pro',sans-serif}
+  #planView .day{border-left-width:0;border-right:4px solid var(--blue)}
+  #planView .day.exam{border-right-color:var(--ok)}
+  #planView .day.ph{border-right-color:var(--line)}
+  #planView .day-date{letter-spacing:0;text-transform:none}
+  #planView .seclink{direction:ltr}
+  #planView .hint{text-align:center}
   /* ---------- subject controls added with the PC305 bank ---------- */
   [hidden]{display:none !important}
 

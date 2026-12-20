@@ -19,65 +19,135 @@ const SUBJECTS = [
 
 const PLAN = [
   {
-    code: 'PC306', name: 'Organic Chemistry III', date: 'Thu 24 Dec',
-    meta: 'Paper 9-11, oral 11-12 \u00b7 every block below is a set in your bank',
-    days: [
-      { d: 'Tue 15 Dec', t: 'Recall lectures 1-4, then answer their sets', secs: [0, 1, 2, 3],
-        w: 'Read your notes on these four first, then answer all 24 questions without looking back. Each one explains its own answer.' },
-      { d: 'Wed 16 Dec', t: 'Second pass on the same four sets', secs: [0, 1, 2, 3],
-        w: 'Restart each set and go again. Anything you miss twice, write the reason out by hand.' },
-      { d: 'Thu 17 Dec', t: 'Lectures 5-6: picolines, N-oxide, mass spectrometry', secs: [4, 5],
-        w: 'Notes first, then both sets.' },
-      { d: 'Fri 18 Dec', t: 'Lecture 7: five-membered heterocycles', secs: [6],
-        w: 'The biggest set before the quinoline one. Take it in two sittings if it runs long.' },
-      { d: 'Sat 19 Dec', t: 'Lecture 8: quinoline, isoquinoline, diazines', secs: [7],
-        w: 'Thirty questions, most of them named syntheses. Fix which synthesis gives which product before you start.' },
-      { d: 'Sun 20 Dec', t: 'The across-lectures set, then the misses', secs: [8, 9],
-        w: 'The summary set pulls the basicity and reactivity orders from every lecture. Finish with anything still wrong from the week.' },
-      { d: 'Mon 21 Dec', t: 'Global exam, first run', global: true,
-        w: 'All 105 in one shuffled pass. Sit it in one go, then read the score before you look at anything else.' },
-      { d: 'Tue 22 Dec', t: 'Retry the misses by lecture', bank: true,
-        w: 'Open the sets where the global exam went worst and restart them. The score line says which; this plan does not guess.' },
-      { d: 'Wed 23 Dec', t: 'Buffer and light review',
-        w: 'No new questions. Re-read the summary tables and the two sets you scored worst on, once, then stop.' },
-      { d: 'Thu 24 Dec', t: 'PC306 paper, 9-11, oral 11-12', exam: true,
-        w: 'Nothing new today.' }
+    "code": "PC306",
+    "name": "Organic Chemistry III",
+    "date": "الخميس 24 ديسمبر",
+    "meta": "الورقة من 9 لـ 11، وبعدها oral من 11 لـ 12 · كل بلوك تحت هو قسم في بنك الأسئلة",
+    "days": [
+      {
+        "d": "الأحد 20 ديسمبر",
+        "t": "Pyridine — أول بلوك، 20 دقيقة",
+        "hrs": "20 د",
+        "secs": [
+          3
+        ],
+        "w": "9 أسئلة بس. اقرا كل سؤال والشرح اللي تحته، وده كل المطلوب النهاردة."
+      },
+      {
+        "d": "الاثنين 21 ديسمبر",
+        "t": "picolines و N-oxide، وبعدها Five-membered — 42 سؤال",
+        "hrs": "5-6 س",
+        "secs": [
+          4,
+          6
+        ],
+        "w": "أتقل يوم في الخطة. ابدأ بـ picolines و N-oxide — 16 سؤال، وبعدين Five-membered — 26 سؤال على جلستين: pyrrole و indole و azoles الأول، وبعدين furan و thiophene والتكوين. آخر اليوم اضغط Mistakes exam."
+      },
+      {
+        "d": "الثلاثاء 22 ديسمبر",
+        "t": "Quinoline و isoquinoline و diazines — 36 سؤال",
+        "hrs": "5 س",
+        "secs": [
+          7,
+          8,
+          9
+        ],
+        "w": "أول 30 سؤال هما الـ syntheses: Skraup و Combes و Conrad-Limpach و Bischler-Napieralski و Pictet-Spengler، وبعدين التفاعلات و diazines و uracil و barbituric. بعدهم Across lectures — 5 أسئلة، و Guareschi — سؤال واحد. آخر اليوم Mistakes exam."
+      },
+      {
+        "d": "الأربعاء 23 ديسمبر",
+        "t": "مراجعة بس — مفيش جديد",
+        "hrs": "3 س",
+        "secs": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "w": "Mistakes exam كامل الأول، وبعدين spectroscopy و NMR و mass spec — 18 سؤال مراجعة سريعة. بعدهم سلايدات الـ nomenclature، محاضرات 4 و5، قراءة بس، وجدول p.1 في الملزمة. نام بدري."
+      },
+      {
+        "d": "الخميس 24 ديسمبر",
+        "t": "PC306 paper — الورقة من 9 لـ 11، و oral من 11 لـ 12",
+        "exam": true,
+        "w": "مفيش جديد. نظرة واحدة على جدول p.1 قبل ما تدخل."
+      }
     ]
   },
   {
-    code: 'MD305', name: 'Physiology', date: 'Tue 29 Dec', meta: 'Paper 1-3',
-    days: [
-      { d: 'Fri 25 - Mon 28 Dec', t: 'Waiting for your lecture files', ph: true,
-        w: 'Four days sit between the PC306 paper and this one. They fill in here once the files arrive; nothing is planned from guesswork.' }
+    "code": "MD305",
+    "name": "Physiology",
+    "date": "الثلاثاء 29 ديسمبر",
+    "meta": "الورقة من 1 لـ 3",
+    "days": [
+      {
+        "d": "الجمعة 25 - الاثنين 28 ديسمبر",
+        "t": "مستني ملفات المحاضرات",
+        "ph": true,
+        "w": "أربع أيام بين ورقة PC306 ودي. البلوك ده يتملى لما الملفات توصل، ومفيش حاجة متخططة بالتخمين."
+      }
     ]
   },
   {
-    code: 'PG303', name: 'Pharmacognosy II', date: 'Mon 4 Jan', meta: 'Paper 9-11, oral 11-12',
-    days: [
-      { d: 'Tue 30 Dec - Sat 3 Jan', t: 'Waiting for your lecture files', ph: true,
-        w: 'Five days between the physiology paper and this one. The block fills in when the files arrive.' }
+    "code": "PG303",
+    "name": "Pharmacognosy II",
+    "date": "الاثنين 4 يناير",
+    "meta": "الورقة من 9 لـ 11، وبعدها oral من 11 لـ 12",
+    "days": [
+      {
+        "d": "الثلاثاء 30 ديسمبر - السبت 3 يناير",
+        "t": "مستني ملفات المحاضرات",
+        "ph": true,
+        "w": "خمسة أيام بين الفسيولوجي ودي. البلوك يتملى لما الملفات توصل."
+      }
     ]
   },
   {
-    code: 'PT303', name: 'Pharmaceutics I', date: 'Sun 10 Jan', meta: 'Paper 9-11, oral 11-12',
-    days: [
-      { d: 'Mon 5 - Sat 9 Jan', t: 'Waiting for your lecture files', ph: true,
-        w: 'Five days between the pharmacognosy paper and this one. The block fills in when the files arrive.' }
+    "code": "PT303",
+    "name": "Pharmaceutics I",
+    "date": "الأحد 10 يناير",
+    "meta": "الورقة من 9 لـ 11، وبعدها oral من 11 لـ 12",
+    "days": [
+      {
+        "d": "الاثنين 5 - السبت 9 يناير",
+        "t": "مستني ملفات المحاضرات",
+        "ph": true,
+        "w": "خمسة أيام بين العقاقير ودي. البلوك يتملى لما الملفات توصل."
+      }
     ]
   },
   {
-    code: 'PC305', name: 'Analytical Chemistry III', date: 'Thu 14 Jan', meta: 'Paper time not given yet',
-    days: [
-      { d: 'Sun 11 - Wed 13 Jan', t: 'The bank is live: 559 questions and 140 flashcards', ph: true, bank: true,
-        w: 'Nine sections are up on the site now - redox fundamentals, equilibria and indicators, permanganometry, the iodine system and copper, iodine applications, potentiometry, conductometry, calculations and curves, and the lab experiments. Three days sit between the pharmaceutics paper and this one; how to split them is not decided yet.',
-        link: { href: '#/pc305', label: 'Open the PC305 bank', count: 699 } }
+    "code": "PC305",
+    "name": "Analytical Chemistry III",
+    "date": "الخميس 14 يناير",
+    "meta": "وقت الورقة لسه مش معروف",
+    "days": [
+      {
+        "d": "الأحد 11 - الأربعاء 13 يناير",
+        "t": "البنك جاهز: 559 سؤال و140 فلاش كارد",
+        "ph": true,
+        "bank": true,
+        "w": "تسعة أقسام على الموقع: redox fundamentals وequilibria and indicators وpermanganometry وiodine system and copper وiodine applications وpotentiometry وconductometry وcalculations and curves وlab experiments. تلات أيام بين الصيدلانيات ودي، وتقسيمهم لسه محتاج قرار.",
+        "link": {
+          "href": "#/pc305",
+          "label": "افتح بنك PC305",
+          "count": 699
+        }
+      }
     ]
   },
   {
-    code: 'UR304', name: 'Entrepreneurship', date: 'Sun 17 Jan', meta: 'Paper time not given yet',
-    days: [
-      { d: 'Thu 15 - Sat 16 Jan', t: 'Waiting for your lecture files', ph: true,
-        w: 'Two days between the analytical paper and the last one. The block fills in when the files arrive.' }
+    "code": "UR304",
+    "name": "Entrepreneurship",
+    "date": "الأحد 17 يناير",
+    "meta": "وقت الورقة لسه مش معروف",
+    "days": [
+      {
+        "d": "الخميس 15 - السبت 16 يناير",
+        "t": "مستني ملفات المحاضرات",
+        "ph": true,
+        "w": "يومين بين التحليلية والأخيرة. البلوك يتملى لما الملفات توصل."
+      }
     ]
   }
 ];
@@ -694,7 +764,7 @@ function answeredIn(secs) {
 function updateHours() {
   const v = $('hVal');
   if (v) v.textContent = planHours + ' h';
-  const chips = document.querySelectorAll('.day-hrs');
+  const chips = document.querySelectorAll('.day-hrs:not(.fixed)');
   for (let i = 0; i < chips.length; i++) chips[i].textContent = planHours + ' h';
 }
 
@@ -721,7 +791,7 @@ function dayCard(day) {
   top.appendChild(el('span', 'day-date', day.d));
   if (day.exam) top.appendChild(el('span', 'pill pos', 'exam'));
   else if (day.ph) top.appendChild(el('span', 'pill pos', day.bank ? 'bank live' : 'placeholder'));
-  else top.appendChild(el('span', 'day-hrs', planHours + ' h'));
+  else top.appendChild(el('span', 'day-hrs' + (day.hrs ? ' fixed' : ''), day.hrs || (planHours + ' h')));
   card.appendChild(top);
   card.appendChild(el('div', 'day-title', day.t));
   if (day.w) card.appendChild(el('p', 'day-what', day.w));
@@ -731,7 +801,7 @@ function dayCard(day) {
     day.secs.forEach(i => { const a = secLink(i); if (a) links.appendChild(a); });
     card.appendChild(links);
     const p = answeredIn(day.secs);
-    card.appendChild(el('div', 'day-prog', p.done + ' / ' + p.total + ' answered'));
+    card.appendChild(el('div', 'day-prog', p.done + ' / ' + p.total + ' محلول'));
   } else if (day.global) {
     const links = el('div', 'day-links');
     const a = document.createElement('a');
@@ -742,7 +812,7 @@ function dayCard(day) {
     links.appendChild(a);
     card.appendChild(links);
     const p = answeredIn(BANK_SECS);
-    card.appendChild(el('div', 'day-prog', p.done + ' / ' + p.total + ' answered so far'));
+    card.appendChild(el('div', 'day-prog', p.done + ' / ' + p.total + ' محلول'));
   } else if (day.link) {
     const links = el('div', 'day-links');
     const a = document.createElement('a');
@@ -757,7 +827,7 @@ function dayCard(day) {
     const a = document.createElement('a');
     a.className = 'seclink';
     a.href = '#/pc306';
-    a.appendChild(document.createTextNode('Open the question bank'));
+    a.appendChild(document.createTextNode('افتح بنك الأسئلة'));
     links.appendChild(a);
     card.appendChild(links);
   }
@@ -786,8 +856,10 @@ function renderPlan() {
 
 $('bPlan').onclick = () => { location.hash = '#/plan'; };
 $('pBack').onclick = () => { location.hash = ''; };
-$('hMinus').onclick = () => setHours(planHours - 0.5);
-$('hPlus').onclick = () => setHours(planHours + 0.5);
+const hMinusBtn = $('hMinus');
+const hPlusBtn = $('hPlus');
+if (hMinusBtn) hMinusBtn.onclick = () => setHours(planHours - 0.5);
+if (hPlusBtn) hPlusBtn.onclick = () => setHours(planHours + 0.5);
 
 /* ============================================================
    Boot
