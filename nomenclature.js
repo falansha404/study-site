@@ -5,7 +5,8 @@
   var D = window.NOMEN, ITEMS = D.items;
   var KEY = 'pc306.nomen.v1';
   var THEME_KEY = 'theme';
-  var SHORT = { five: 'Five-membered', six: 'Six-membered', benzo: 'Benzo-fused', rings: 'Solved examples', fused: 'Fused systems' };
+  var SHORT = { five: 'Five-membered', six: 'Six-membered', benzo: 'Benzo-fused', rings: 'Solved examples', fused: 'Fused systems',
+    small: 'Small rings', benzofuse: 'Benzo-fused names', fusionex: 'Fusion names', deck2ex: 'More fused systems' };
   var HINT_DEFAULT = 'Enter checks \u00b7 1 = had it \u00b7 2 = missed it \u00b7 answers save in this browser';
 
   var $ = function (id) { return document.getElementById(id); };
