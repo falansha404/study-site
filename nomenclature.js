@@ -51,7 +51,8 @@
      the first letter has to match (isoxazole is not oxazole), and the position
      numbers have to match exactly (1,2- is not 1,3-). Short names stay strict. */
   function digits(x) { return (String(x || '').match(/\d+/g) || []).join(','); }
-  function slackFor(n) { return n <= 4 ? 0 : n <= 12 ? 1 : n <= 20 ? 2 : 3; }
+  function letters(x) { return (String(x || '').match(/\[([^\]]*)\]/g) || []).join('').toLowerCase().replace(/[^a-z]/g, ''); }
+  function slackFor(n) { return n <= 4 ? 0 : n <= 20 ? 1 : n <= 30 ? 2 : 3; }
   function candidates(it) {
     var out = [it.n];
     if (it.a) {
@@ -72,6 +73,7 @@
       if (t === n) { if (!best || best.d !== 0) best = { d: 0, name: c }; return; }
       if (t.charAt(0) !== n.charAt(0)) return;
       if (digits(typed) !== digits(c)) return;
+      if (letters(typed) !== letters(c)) return;   /* benzo[b]- is not benzo[c]- */
       var d = lev(t, n), slack = slackFor(n.length);
       if (d > slack || Math.abs(t.length - n.length) > slack) return;
       if (!best || d < best.d) best = { d: d, name: c };
