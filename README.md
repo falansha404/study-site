@@ -8,7 +8,7 @@ The home screen lists the six subjects in exam order, with the exam date on each
 
 | Code | Subject | Exam | Status |
 | --- | --- | --- | --- |
-| PC306 | Organic Chemistry III | 24 Dec | live, 129 questions |
+| PC306 | Organic Chemistry III | 24 Dec | live, 158 questions |
 | MD305 | Physiology | 29 Dec | waiting for lecture files |
 | PG303 | Pharmacognosy II | 4 Jan | waiting for lecture files |
 | PT303 | Pharmaceutics I | 10 Jan | waiting for lecture files |
@@ -34,7 +34,8 @@ Progress saves in the browser (localStorage), per device and per subject. No acc
 
 ## Inside PC306
 
-- 129 multiple-choice questions grouped by lecture in course order: Spectroscopy (IR), 1H-NMR, 13C NMR, heterocyclic nomenclature (the two Lecture 5 and Lecture 6 decks, 24 questions written on 20 Dec from those slides), six-membered heterocycles (two lectures), mass spectrometry, five-membered heterocycles, quinoline/isoquinoline/diazines, plus a small "across lectures" set and one Guareschi item that no lecture file covers.
+- 158 multiple-choice questions grouped by lecture in course order: Spectroscopy (IR), 1H-NMR, 13C NMR, heterocyclic nomenclature (the two Lecture 5 and Lecture 6 decks, 24 questions written on 20 Dec from those slides), six-membered heterocycles (two lectures), mass spectrometry, five-membered heterocycles, quinoline/isoquinoline/diazines, plus two "extra" sets written on 20 Dec from the same slides (13 and 16 questions), a small "across lectures" set and one Guareschi item that no lecture file covers.
+- Options are shown in a stable per-question order that is not the stored order, so the correct answer is not always in the same place.
 - Every question shows the booklet page it came from, and the 6 answers that were worked out rather than printed say so.
 
 ## Inside PC305
