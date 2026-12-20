@@ -395,6 +395,19 @@ function renderCard() {
       fb.appendChild(el('div', null, 'Correct answer: ' + 'ABCD'[order.indexOf(q.ans)] + '. ' + q.opts[q.ans]));
     }
     if (q.exp) fb.appendChild(el('div', 'exp', q.exp));
+    const again = el('button', 'retry', 'Try this question again');
+    again.type = 'button';
+    again.onclick = () => {
+      clearAdvance();
+      delete q._pick;
+      delete active.saved[q.id];
+      active.base.forEach(s => s.questions.forEach(x => { if (x.id === q.id) delete x._pick; }));
+      persist(active);
+      renderCard();
+      renderMap();
+      renderScore();
+    };
+    fb.appendChild(again);
     c.appendChild(fb);
   }
 
@@ -505,6 +518,8 @@ function pick(i) {
   renderCard();
   renderMap();
   renderScore();
+  const fb = document.querySelector('.fb');
+  if (fb && fb.scrollIntoView) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   scheduleAdvance();
 }
 

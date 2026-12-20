@@ -197,6 +197,10 @@ html[data-theme="dark"] {
   .day-prog{font-size:.72rem;color:var(--ink-mute);margin-top:9px;font-weight:700}
 
 
+
+  .fb .retry{font:inherit;font-size:.78rem;font-weight:700;margin-top:10px;padding:7px 12px;
+    border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);cursor:pointer}
+  .fb .retry:hover{border-color:var(--blue);color:var(--blue)}
   /* ---------- Arabic study plan ---------- */
   #planView{direction:rtl;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic','Geeza Pro',sans-serif}
   #planView .day{border-left-width:0;border-right:4px solid var(--blue)}
