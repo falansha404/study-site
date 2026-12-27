@@ -9,7 +9,7 @@ The home screen lists the six subjects in exam order, with the exam date on each
 | Code | Subject | Exam | Status |
 | --- | --- | --- | --- |
 | PC306 | Organic Chemistry III | 24 Dec | live, 158 questions |
-| MD305 | Physiology | 29 Dec | waiting for lecture files |
+| MD305 | Physiology | 29 Dec | live, 210 questions and 45 flashcards |
 | PG303 | Pharmacognosy II | 4 Jan | waiting for lecture files |
 | PT303 | Pharmaceutics I | 10 Jan | waiting for lecture files |
 | PC305 | Analytical Chemistry III | 14 Jan | live, 559 questions and 140 flashcards |
@@ -43,6 +43,14 @@ Progress saves in the browser (localStorage), per device and per subject. No acc
 - 559 multiple-choice and true/false questions over nine sections: Redox fundamentals (73), equilibria and indicators (83), permanganometry (70), the iodine system and copper (121), iodine applications (54), potentiometry (61), conductometry (45), calculations and curves (29), lab experiments (23).
 - 140 flashcards over the same nine sections, tagged Define / Give Reason / Complete / Essay / Calculation / Write Equation.
 - Every item carries its source (lecture, or the doctor's question number) and every answer carries its explanation.
+
+## Inside MD305
+
+- 210 questions and 45 flashcards over eleven sections, built on 27 Dec from the question files he sent (Final Questions, Batroo5a and the per-chapter bank) and from Dr Shebl's GI, renal and respiration lectures.
+- Sections: GIT 1 wall, nerves and motility (18); GIT 2 secretion and hormones (25); GIT 3 absorption, bile and disorders (24); Renal 1 structure and filtration (19); Renal 2 tubular reabsorption and secretion (25); Renal 3 hormones, acid-base and kidney disease (19); Renal 4 the diuretic classes (8); Respiration 1 mechanics and lung volumes (22); Respiration 2 blood flow, diffusion and gas exchange (13); Respiration 3 regulation of breathing (18); Respiration 4 obstructive and restrictive disease (19).
+- Weighted to what the professor said about the paper: 70% MCQ and 30% short essay, so every section carries short-answer flashcards (Compare / Give reason / Short note) for the essay half, and Renal 4 exists on its own because he named the three diuretic classes and the Na, glucose and Cl transporters as the things to know. Questions that only test a memorised number or a graph were left out where the point could be asked as a mechanism instead.
+- Every question keeps its source (`Bank Q<n>` for the shared question files, `Ch. <n>` for the lecture-written ones) and every answer carries an explanation.
+- The answer keys printed in the question files were checked question by question; the handful that were wrong (for example the renal pelvis as the site of urine formation, secretin as an enzyme stimulus, the renal threshold item) were corrected here.
 
 Plain HTML, CSS and JavaScript with no build step and no dependencies.
 
