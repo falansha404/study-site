@@ -9,7 +9,7 @@ The home screen lists the six subjects in exam order, with the exam date on each
 | Code | Subject | Exam | Status |
 | --- | --- | --- | --- |
 | PC306 | Organic Chemistry III | 24 Dec | live, 158 questions |
-| MD305 | Physiology | 29 Dec | live, 210 questions and 45 flashcards |
+| MD305 | Physiology | 29 Dec | live, 463 questions and 74 flashcards |
 | PG303 | Pharmacognosy II | 4 Jan | waiting for lecture files |
 | PT303 | Pharmaceutics I | 10 Jan | waiting for lecture files |
 | PC305 | Analytical Chemistry III | 14 Jan | live, 559 questions and 140 flashcards |
@@ -46,11 +46,12 @@ Progress saves in the browser (localStorage), per device and per subject. No acc
 
 ## Inside MD305
 
-- 210 questions and 45 flashcards over eleven sections, built on 27 Dec from the question files he sent (Final Questions, Batroo5a and the per-chapter bank) and from Dr Shebl's GI, renal and respiration lectures.
-- Sections: GIT 1 wall, nerves and motility (18); GIT 2 secretion and hormones (25); GIT 3 absorption, bile and disorders (24); Renal 1 structure and filtration (19); Renal 2 tubular reabsorption and secretion (25); Renal 3 hormones, acid-base and kidney disease (19); Renal 4 the diuretic classes (8); Respiration 1 mechanics and lung volumes (22); Respiration 2 blood flow, diffusion and gas exchange (13); Respiration 3 regulation of breathing (18); Respiration 4 obstructive and restrictive disease (19).
-- Weighted to what the professor said about the paper: 70% MCQ and 30% short essay, so every section carries short-answer flashcards (Compare / Give reason / Short note) for the essay half, and Renal 4 exists on its own because he named the three diuretic classes and the Na, glucose and Cl transporters as the things to know. Questions that only test a memorised number or a graph were left out where the point could be asked as a mechanism instead.
-- Every question keeps its source (`Bank Q<n>` for the shared question files, `Ch. <n>` for the lecture-written ones) and every answer carries an explanation.
-- The answer keys printed in the question files were checked question by question; the handful that were wrong (for example the renal pelvis as the site of urine formation, secretin as an enzyme stimulus, the renal threshold item) were corrected here.
+- 463 questions and 74 flashcards over twenty-two sections, built on 27 Dec from the three question files he sent (Final Questions, Batroo5a and the per-chapter bank) and from the ten lecture decks for the course (introduction, endocrine, nervous system, nerve, blood, cardiovascular, musculoskeletal, respiration, GIT, renal).
+- Sections in course order: Introduction (20); Endocrine 1 pituitary and growth (38); Endocrine 2 thyroid, adrenal, pancreas, calcium and gonads (51); Nervous system 1 glia and autonomic organisation (17); Nervous system 2 sympathetic and parasympathetic effects (20); Nerve physiology (22); Blood 1 plasma, red cells and haemoglobin (23); Blood 2 white cells, groups, clotting and anaemia (20); Cardiovascular 1 heart and electrical activity (16); Cardiovascular 2 output, vessels and blood pressure (14); Musculoskeletal (12); GIT 1-3 (18, 25, 24); Renal 1-4 (19, 25, 19, 8); Respiration 1-4 (22, 13, 18, 19).
+- Weighted to what the professor said about the paper: 70% MCQ and 30% short essay, so every section carries Compare / Give reason / Short note cards for the essay half. The renal Exam focus section covers the three diuretic classes and the Na, glucose and Cl transporters, which he named. Questions that only test a memorised value were left out where the point could be asked as a mechanism.
+- Every question keeps its source (`Bank Q<n>` for the shared question files, `Ch. <n>` or `Lec <n>` for the lecture-written ones) and every answer carries an explanation.
+- The answer keys printed in the question files were checked question by question; the ones that were wrong were corrected here, for example the renal pelvis as the site of urine formation, secretin as an enzyme stimulus, the renal threshold item, the FEV1/FVC items, and the second respiratory bank, whose key is offset by one bank.
+- The site also fixed three things found while building this: keyboard answers now follow the shuffled option order, questions with two or five options render properly (the PC305 true/false items were showing blank buttons), and the section strip scrolls the active section into view.
 
 Plain HTML, CSS and JavaScript with no build step and no dependencies.
 
