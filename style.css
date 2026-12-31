@@ -69,6 +69,12 @@ html[data-theme="dark"] {
   .map button.cur{border-color:var(--blue);border-width:2.5px;color:var(--blue);background:#eaf2fc}
   .map button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
   .map button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+  /* items whose source gives no answer */
+  .map button.na{background:#e7e7ea;border-color:#c9c9d2;color:#555}
+  .opt.pick{border-color:#8a8a99;background:#f1f1f4}
+  html[data-theme="dark"] .map button.na{background:#33333c;border-color:#4a4a55;color:#bbb}
+  html[data-theme="dark"] .opt.pick{background:#2b2b33;border-color:#5a5a66}
+
 
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:16px;
