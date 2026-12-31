@@ -208,6 +208,9 @@ const PLAN = [
    Banks
    ============================================================ */
 
+/* PG303 items whose source file gives no answer - counted from the data, never typed */
+const PG303_NO_ANSWER = PG303_DATA.reduce((n, s) => n + s.questions.filter(q => q.ans < 0).length, 0);
+
 const BANKS = {
   pc306: {
     code: 'PC306',
@@ -240,7 +243,7 @@ const BANKS = {
     storeKey: 'pg303.study.v1',
     sections: PG303_DATA,
     hasCards: true,
-    gapNote: 'ناقص في البنك ده حاجتين من المنهج: محاضرة المتفرقات الجذرية (د. صباح) مفيش عليها ولا سؤال في الملفات اللي وصلت، وأدوية الحيوان (عسل، شمع، لانولين، كانثاريدس) عندها سؤال واحد بس — ذاكرهم من المحاضرة نفسها. وكمان 377 سؤال في الملفات مفيش لهم إجابة محددة، فهتلاقيهم رماديين "No answer given in the source" ومش بيتحسبوا في النتيجة.'
+    gapNote: 'ناقص في البنك ده حاجتين من المنهج: محاضرة المتفرقات الجذرية (د. صباح) مفيش عليها ولا سؤال في الملفات اللي وصلت، وأدوية الحيوان (عسل، شمع، لانولين، كانثاريدس) عندها سؤال واحد بس — ذاكرهم من المحاضرة نفسها. وكمان ' + PG303_NO_ANSWER + ' سؤال في الملفات مفيش لهم إجابة محددة، فهتلاقيهم رماديين "No answer given in the source" ومش بيتحسبوا في النتيجة.'
   }
 };
 
@@ -878,12 +881,13 @@ const PC306_BANK = BANKS.pc306;
 const BANK_TOTAL = PC306_BANK.totalQ;
 const BANK_SECS = PC306_BANK.sections.map((s, i) => i);
 
-function answeredIn(secs) {
+function answeredIn(secs, bank) {
+  const B = bank || PC306_BANK;
   let done = 0, total = 0;
   secs.forEach(i => {
-    const s = PC306_BANK.sections[i];
+    const s = B.sections[i];
     if (!s) return;
-    s.questions.forEach(q => { total++; if (PC306_BANK.saved[q.id] !== undefined) done++; });
+    s.questions.forEach(q => { total++; if (B.saved[q.id] !== undefined) done++; });
   });
   return { done, total };
 }
@@ -901,18 +905,20 @@ function setHours(n) {
   updateHours();
 }
 
-function secLink(i) {
-  const s = PC306_BANK.sections[i];
+function secLink(i, bank) {
+  const B = bank || PC306_BANK;
+  const s = B.sections[i];
   if (!s) return null;
   const a = document.createElement('a');
   a.className = 'seclink';
-  a.href = '#/pc306/' + i;
+  a.href = '#/' + B.key + '/' + i;
   a.appendChild(document.createTextNode(s.name));
   a.appendChild(el('span', 'seclink-n', String(s.questions.length)));
   return a;
 }
 
-function dayCard(day) {
+function dayCard(day, code) {
+  const bank = (code && BANKS[String(code).toLowerCase()]) || PC306_BANK;
   const card = el('div', 'day' + (day.exam ? ' exam' : '') + (day.ph ? ' ph' : ''));
   const top = el('div', 'day-top');
   top.appendChild(el('span', 'day-date', day.d));
@@ -925,9 +931,9 @@ function dayCard(day) {
 
   if (day.secs) {
     const links = el('div', 'day-links');
-    day.secs.forEach(i => { const a = secLink(i); if (a) links.appendChild(a); });
+    day.secs.forEach(i => { const a = secLink(i, bank); if (a) links.appendChild(a); });
     card.appendChild(links);
-    const p = answeredIn(day.secs);
+    const p = answeredIn(day.secs, bank);
     card.appendChild(el('div', 'day-prog', p.done + ' / ' + p.total + ' محلول'));
   } else if (day.global) {
     const links = el('div', 'day-links');
@@ -975,7 +981,7 @@ function renderPlan() {
     host.appendChild(box);
 
     const days = el('div', 'days');
-    sub.days.forEach(day => days.appendChild(dayCard(day)));
+    sub.days.forEach(day => days.appendChild(dayCard(day, sub.code)));
     host.appendChild(days);
   });
   updateHours();
