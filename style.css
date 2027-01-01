@@ -125,6 +125,9 @@ html[data-theme="dark"] {
   .fb.ok b{color:var(--ok)} .fb.bad b{color:var(--bad)}
   .fb .exp{color:var(--ink-soft);margin-top:5px}
   .fb .srcnote{direction:rtl;text-align:right;color:var(--ink-soft);font-size:.76rem;margin-top:6px;opacity:.8}
+  .fb .ansText{white-space:pre-wrap;line-height:1.65;margin-top:2px}
+  .ao-box{margin-top:14px}
+  .map button.ao{border-style:dashed;color:var(--ink-soft)}
 
   .nav{display:flex;gap:10px;margin-top:18px}
   .nav button{
