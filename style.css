@@ -124,6 +124,7 @@ html[data-theme="dark"] {
   .fb b{display:block;margin-bottom:3px}
   .fb.ok b{color:var(--ok)} .fb.bad b{color:var(--bad)}
   .fb .exp{color:var(--ink-soft);margin-top:5px}
+  .fb .srcnote{direction:rtl;text-align:right;color:var(--ink-soft);font-size:.76rem;margin-top:6px;opacity:.8}
 
   .nav{display:flex;gap:10px;margin-top:18px}
   .nav button{
